@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="ds/styles.css">
+<style>
+body{margin:0;background:#f2f2f3;font-family:"Barlow",system-ui,sans-serif}
+a{color:#416180}a:hover{color:#2c455d}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1d1f20;color:#fff;text-decoration:none}
+.dv-tname{font:600 15px/1.2 "Barlow Condensed",sans-serif;color:#1d1f20;letter-spacing:.02em}
+.dv-opts{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1d1f20;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 12px/1.3 "Barlow",sans-serif;color:rgba(0,0,0,.6)}
+.dv-card{max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.1);box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+.dv-opt:target .dv-oid{background:#5980a6;color:#fff}
+.dv-next{margin:26px 0 0;font:12px/1.5 "Barlow",sans-serif;color:rgba(0,0,0,.5)}
+</style>
+</helmet>
+<section class="dv-turn" id="t1">
+  <div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">GIST — reader &amp; summarizer extension, four surfaces</span></div>
+  <div style="max-width:720px;margin:0 0 24px;font-size:13px;line-height:1.5;color:rgba(0,0,0,.6)">
+    Assumptions: extension is called <strong>Gist</strong>; reader mode overlays the current tab; three summary levels (Original → Condensed → Takeaways); tooltip triggers on any paragraph hover; the page is analyzed in the background on load so every surface is instant. Industry design system — blueprint frames, steel accent, Barlow.
+  </div>
+  <div class="dv-opts">
+
+    <!-- 1a POPUP -->
+    <div class="dv-opt" id="1a">
+      <div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Toolbar popup — status + entry points</div>
+      <div class="dv-card" style="width:340px;background:#f2f2f3">
+        <div style="display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid rgba(29,31,32,.16)">
+          <div style="width:22px;height:22px;background:#5980a6;color:#f2f2f3;display:grid;place-items:center;font:600 12px 'Barlow Condensed',sans-serif">G</div>
+          <div style="font:600 16px 'Barlow Condensed',sans-serif;letter-spacing:.04em">GIST</div>
+          <span class="tag tag-accent" style="margin-left:auto">PRE-ANALYZED</span>
+        </div>
+        <div style="padding:16px;display:flex;flex-direction:column;gap:14px">
+          <div>
+            <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#416180;margin-bottom:4px">Article detected</div>
+            <div style="font:600 17px/1.2 'Barlow Condensed',sans-serif">The Quiet Return of Urban Wildlife</div>
+            <div style="font-size:11px;color:rgba(29,31,32,.55);margin-top:3px">theatlas.review · 2,340 words · 9 min read</div>
+          </div>
+          <div class="blueprint" style="padding:10px 12px;display:flex;flex-direction:column;gap:7px;background:transparent">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#416180" stroke-width="2"><path d="M20 6 9 17l-5-5"></path></svg>Main text located<span style="margin-left:auto;font-size:10px;color:rgba(29,31,32,.45)">0.2s</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#416180" stroke-width="2"><path d="M20 6 9 17l-5-5"></path></svg>Reader view rendered<span style="margin-left:auto;font-size:10px;color:rgba(29,31,32,.45)">0.4s</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#416180" stroke-width="2"><path d="M20 6 9 17l-5-5"></path></svg>3 summary levels ready<span style="margin-left:auto;font-size:10px;color:rgba(29,31,32,.45)">1.1s</span></div>
+          </div>
+          <button class="btn btn-primary btn-block" style="margin-top:0">Open reader</button>
+          <div>
+            <div style="font-size:11px;color:rgba(29,31,32,.6);margin-bottom:6px">Default summary level</div>
+            <div class="seg" style="width:100%">
+              <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" name="lvl1a">Original</label>
+              <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" name="lvl1a" checked>Condensed</label>
+              <label class="seg-opt" style="flex:1;justify-content:center"><input type="radio" name="lvl1a">Takeaways</label>
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer">
+            <span style="width:30px;height:16px;background:#5980a6;position:relative;flex:none"><span style="position:absolute;top:2px;right:2px;width:12px;height:12px;background:#f2f2f3"></span></span>
+            Hover summaries (tooltip)
+          </label>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid rgba(29,31,32,.16);font-size:11px;color:rgba(29,31,32,.5)">
+          <span>Works on this site</span>
+          <a href="#1a" style="font-size:11px">Settings</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1c TOOLTIP -->
+    <div class="dv-opt" id="1c">
+      <div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Hover tooltip — instant compressed paragraph</div>
+      <div class="dv-card" style="width:560px;background:#fff;position:relative">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid rgba(0,0,0,.08);opacity:.45">
+          <div style="width:70px;height:10px;background:#d4d4d7"></div>
+          <div style="margin-left:auto;display:flex;gap:8px"><div style="width:40px;height:8px;background:#e7e7ea"></div><div style="width:40px;height:8px;background:#e7e7ea"></div><div style="width:40px;height:8px;background:#e7e7ea"></div></div>
+        </div>
+        <div style="padding:22px 26px 26px;font-size:13px;line-height:1.6;color:#2b2b2d">
+          <div style="font:600 22px/1.15 'Barlow Condensed',sans-serif;margin-bottom:10px;color:#1d1f20">The Quiet Return of Urban Wildlife</div>
+          <p style="margin:0 0 10px;opacity:.5">Two decades ago, spotting a peregrine falcon in a city center would have made the local news. Today, more of them nest on skyscrapers than on cliffs in some regions…</p>
+          <p style="margin:0 0 10px;background:#eef6ff;box-shadow:inset 0 -2px 0 #5980a6;cursor:pointer">The change is not accidental. Cities have quietly become refuges: hunting is banned, food is abundant, and buildings mimic the cliff faces and hollows many species evolved with. Researchers tracking 47 urban populations found growth rates exceeding their rural counterparts in 31 of them, a reversal nobody predicted in the 1990s.</p>
+          <p style="margin:0;opacity:.5">That success creates new frictions. Coyotes in Chicago, boars in Berlin, and leopards in Mumbai all force a question urban planners never trained for…</p>
+        </div>
+        <div class="blueprint elev-lg" style="position:absolute;left:54px;bottom:18px;width:330px;background:#f2f2f3;padding:12px 14px">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
+            <span class="tag tag-accent">GIST · TAKEAWAYS</span>
+            <span style="margin-left:auto;font-size:10px;color:rgba(29,31,32,.45)">pre-rendered · 0 ms</span>
+          </div>
+          <ul style="margin:0;padding-left:16px;font-size:12.5px;line-height:1.5;display:flex;flex-direction:column;gap:4px">
+            <li>Cities now act as wildlife refuges: no hunting, abundant food</li>
+            <li>31 of 47 urban populations grow faster than rural ones</li>
+            <li>A full reversal of 1990s predictions</li>
+          </ul>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:9px;padding-top:8px;border-top:1px solid rgba(29,31,32,.14)">
+            <span style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(29,31,32,.5)">Level</span>
+            <button class="btn btn-secondary" style="width:22px;height:22px;padding:0;font-size:13px">−</button>
+            <span style="font:600 12px 'Barlow Condensed',sans-serif">3 / 3</span>
+            <button class="btn btn-secondary" style="width:22px;height:22px;padding:0;font-size:13px" disabled>+</button>
+            <a href="#1b" style="margin-left:auto;font-size:11px">Open reader ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1d PIPELINE -->
+    <div class="dv-opt" id="1d">
+      <div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Background pipeline — sequential compression, everything pre-rendered</div>
+      <div class="dv-card" style="width:960px;background:#f2f2f3;padding:26px 28px">
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:18px">
+          <span style="font:600 18px 'Barlow Condensed',sans-serif;letter-spacing:.02em">ANALYSIS PIPELINE</span>
+          <span style="font-size:11px;color:rgba(29,31,32,.5)">runs on page load, before any user action</span>
+          <span class="tag tag-outline" style="margin-left:auto">1.1s TOTAL</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:0;align-items:stretch">
+          <div class="blueprint" style="padding:14px 16px;background:transparent;display:flex;flex-direction:column;gap:8px">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div style="display:flex;align-items:baseline;gap:8px"><span style="font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.06em">L1 · ORIGINAL</span><span class="tag tag-neutral" style="margin-left:auto">2,340 words</span></div>
+            <div style="font-size:12px;line-height:1.55;color:rgba(29,31,32,.75)">Two decades ago, spotting a peregrine falcon in a city center would have made the local news. Today, more of them nest on skyscrapers than on cliffs in some regions. The change is not accidental. Cities have quietly become refuges: hunting is banned, food is abundant, and buildings mimic the cliff faces and hollows many species evolved with…</div>
+            <div style="margin-top:auto;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(29,31,32,.45)">Cleaned main text, full fidelity</div>
+          </div>
+          <div style="display:grid;place-items:center;color:#5980a6;font-size:16px">→</div>
+          <div class="blueprint" style="padding:14px 16px;background:transparent;display:flex;flex-direction:column;gap:8px">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div style="display:flex;align-items:baseline;gap:8px"><span style="font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.06em">L2 · CONDENSED</span><span class="tag tag-accent" style="margin-left:auto">610 words · −74%</span></div>
+            <div style="font-size:12px;line-height:1.55;color:rgba(29,31,32,.75)">Urban wildlife is rebounding: cities ban hunting, offer food, and mimic natural structures. Of 47 tracked urban populations, 31 now grow faster than rural ones — reversing 1990s predictions. The success brings friction: coyotes in Chicago, boars in Berlin, leopards in Mumbai…</div>
+            <div style="margin-top:auto;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(29,31,32,.45)">Every paragraph compressed in place</div>
+          </div>
+          <div style="display:grid;place-items:center;color:#5980a6;font-size:16px">→</div>
+          <div class="blueprint" style="padding:14px 16px;background:transparent;display:flex;flex-direction:column;gap:8px">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div style="display:flex;align-items:baseline;gap:8px"><span style="font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.06em">L3 · TAKEAWAYS</span><span class="tag tag-accent" style="margin-left:auto">92 words · −96%</span></div>
+            <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.5;display:flex;flex-direction:column;gap:4px;color:rgba(29,31,32,.8)">
+              <li>Cities became accidental wildlife refuges</li>
+              <li>31 / 47 urban populations outgrow rural ones</li>
+              <li>New conflicts: coyotes, boars, leopards in cities</li>
+              <li>Planners lack tools for coexistence</li>
+              <li>Author argues for designed, not tolerated, habitats</li>
+            </ul>
+            <div style="margin-top:auto;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(29,31,32,.45)">Bullets, lists, key numbers kept</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:16px;font-size:11px;color:rgba(29,31,32,.55);align-items:center">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5980a6" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          All three levels are cached per paragraph — the tooltip (<a href="#1c">1c</a>) and reader (<a href="#1b">1b</a>) read from this cache, so switching levels is instant.
+        </div>
+      </div>
+    </div>
+
+    <!-- 1b READER -->
+    <div class="dv-opt" id="1b">
+      <div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Reader mode — overlay with level switcher</div>
+      <div class="dv-card" style="width:860px;background:#f2f2f3">
+        <div style="display:flex;align-items:center;gap:14px;padding:12px 22px;border-bottom:1px solid rgba(29,31,32,.16);background:#f2f2f3">
+          <div style="width:20px;height:20px;background:#5980a6;color:#f2f2f3;display:grid;place-items:center;font:600 11px 'Barlow Condensed',sans-serif">G</div>
+          <span style="font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.04em">READER</span>
+          <div class="seg" style="margin-left:8px">
+            <label class="seg-opt"><input type="radio" name="lvl1b">Original</label>
+            <label class="seg-opt"><input type="radio" name="lvl1b" checked>Condensed</label>
+            <label class="seg-opt"><input type="radio" name="lvl1b">Takeaways</label>
+          </div>
+          <span class="tag tag-accent">−74% · 3 MIN</span>
+          <div style="margin-left:auto;display:flex;gap:6px;align-items:center">
+            <button class="btn btn-secondary btn-icon" style="width:30px;height:30px;font-size:12px">A−</button>
+            <button class="btn btn-secondary btn-icon" style="width:30px;height:30px;font-size:15px">A+</button>
+            <button class="btn btn-secondary btn-icon" style="width:30px;height:30px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+          </div>
+        </div>
+        <div style="height:2px;background:#e7e7ea"><div style="width:34%;height:100%;background:#5980a6"></div></div>
+        <div style="max-width:640px;margin:0 auto;padding:38px 24px 46px">
+          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#416180;margin-bottom:8px">theatlas.review · Ecology</div>
+          <h1 style="font:600 34px/1.1 'Barlow Condensed',sans-serif;margin:0 0 6px;letter-spacing:-.01em">The Quiet Return of Urban Wildlife</h1>
+          <div style="font-size:12px;color:rgba(29,31,32,.55);margin-bottom:22px">Mara Okafor · June 2026 · Condensed from 2,340 to 610 words</div>
+          <div style="font-size:15.5px;line-height:1.7;color:#1d1f20;display:flex;flex-direction:column;gap:14px">
+            <p style="margin:0">Urban wildlife is rebounding. Peregrine falcons that once made local news now nest on skyscrapers more often than on cliffs in some regions. Cities have quietly become refuges: hunting is banned, food is abundant, and built structures mimic the cliffs and hollows many species evolved with.</p>
+            <p style="margin:0">Of 47 tracked urban populations, 31 grow faster than their rural counterparts — a reversal nobody predicted in the 1990s. But success creates friction: coyotes in Chicago, boars in Berlin, and leopards in Mumbai force questions urban planners never trained for.</p>
+            <p style="margin:0;opacity:.35">The author's argument is that coexistence must be designed rather than tolerated — green corridors, waste management, and building codes that…</p>
+          </div>
+          <div class="blueprint" style="margin-top:26px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(29,31,32,.6)">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5980a6" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            Rendered in the background 1.1s after page load — switching levels re-uses the cache, nothing re-computes.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p class="dv-next">Try next: "make <a class="dv-oid" href="#1b">1b</a> a side panel instead of an overlay" · "tooltip <a class="dv-oid" href="#1c">1c</a> at level 2 with a slider" · "darker, denser variant of the popup"</p>
+</section>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.output/
+.wxt/
+*.log
+.DS_Store
+Thumbs.db
+*.local
+.claude/settings.local.json

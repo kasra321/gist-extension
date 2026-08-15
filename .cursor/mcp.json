@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "C:\\Windows\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "C:\\Users\\kasra\\AppData\\Local\\nodejs\\npx.cmd",
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--categoryExtensions"
+      ],
+      "env": {
+        "Path": "C:\\Users\\kasra\\AppData\\Local\\nodejs;C:\\Windows\\System32;C:\\Windows"
+      }
+    }
+  }
+}

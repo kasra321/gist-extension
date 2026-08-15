@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/organic-09bb373d-6e9a-4fea-bb4f-db4234faa47b/styles.css">
+<script src="_ds/organic-09bb373d-6e9a-4fea-bb4f-db4234faa47b/_ds_bundle.js"></script>
+<style>
+body{margin:0;background:var(--color-bg,#f5ead8)}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(32,30,29,.1);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 8px;background:#201e1d;color:#f5ead8;border-radius:999px;text-decoration:none}
+.dv-tname{font-family:var(--font-heading);font-size:17px;color:#201e1d}
+.dv-opts{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 8px;background:rgba(32,30,29,.09);color:#201e1d;border-radius:999px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font-size:12.5px;color:rgba(32,30,29,.62)}
+.dv-card{max-width:100%;background:#faf3e7;border-radius:22px;box-shadow:var(--shadow-md,0 3px 10px rgba(32,30,29,.12));overflow:hidden}
+.dv-opt:target .dv-oid{background:#c67139;color:#faf3e7}
+.dv-next{margin:28px 0 0;font-size:12.5px;color:rgba(32,30,29,.55)}
+</style>
+</helmet>
+<section class="dv-turn" id="t3">
+  <div class="dv-thd"><a class="dv-tid" href="#t3">3</a><span class="dv-tname">Gist — the two modes: reader (card chunks, full paper) + tooltip on the original page</span></div>
+  <div style="max-width:700px;margin:0 0 26px;font-size:13px;line-height:1.55;color:rgba(32,30,29,.65)">
+    Reader mode (<a class="dv-oid" href="#3a">3a</a>, from <a class="dv-oid" href="#2b">2b</a>) takes over the page: the full paper chunked into cards, each with body text + metadata and a link back to the original paragraph. Light/dark theme selector in the header. Tooltip mode (<a class="dv-oid" href="#3b">3b</a>, = <a class="dv-oid" href="#2c">2c</a>) runs on the original website design. Everything is live.
+  </div>
+  <div class="dv-opts">
+
+    <!-- 3a READER, FULL TEXT, CARDS, THEME -->
+    <div class="dv-opt" id="3a">
+      <div class="dv-olabel"><a class="dv-oid" href="#3a">3a</a>Reader mode — full paper as cards · click a card to compress · light/dark</div>
+      <div class="dv-card" style="width:680px;background:{{pageBg}};transition:background .2s">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 22px;background:{{headBg}};transition:background .2s">
+          <div style="width:26px;height:26px;border-radius:50%;background:#c67139;color:#faf3e7;display:grid;place-items:center;font-family:var(--font-heading);font-size:13px">g</div>
+          <span style="font-family:var(--font-heading);font-size:15px;color:{{titleC}}">gist</span>
+          <span style="font-size:12px;color:{{mutedC}}">click any card to compress it one level</span>
+          <div style="margin-left:auto;display:inline-flex;border-radius:999px;background:{{segBg}};padding:2px">
+            <button style="border:none;cursor:pointer;border-radius:999px;padding:4px 12px;font:600 11.5px var(--font-body);background:{{lightBtnBg}};color:{{lightBtnFg}}" onClick="{{goLight}}">Light</button>
+            <button style="border:none;cursor:pointer;border-radius:999px;padding:4px 12px;font:600 11.5px var(--font-body);background:{{darkBtnBg}};color:{{darkBtnFg}}" onClick="{{goDark}}">Dark</button>
+          </div>
+          <button class="btn btn-secondary" style="border-radius:999px;font-size:12px;padding:5px 14px;color:{{titleC}};border-color:{{divC}}" onClick="{{collapseAll3a}}">{{ collapse3aLabel }}</button>
+        </div>
+        <div style="padding:26px 26px 34px;display:flex;flex-direction:column;gap:14px">
+          <h1 style="font-family:var(--font-heading);font-weight:400;font-size:24px;line-height:1.2;margin:0;color:{{titleC}}">Simulating the impact of risk-based screening and treatment on breast cancer outcomes with MISCAN-Fadia</h1>
+          <div style="font-size:12px;color:{{mutedC}};margin:-6px 0 2px">van den Broek JJ, van Ravesteyn NT, Heijnsdijk EAM, de Koning HJ · Med Decis Making. 2018 · PMCID PMC5862065 · PMID 29554469 · <a href="#3b" style="color:{{linkC}}">pmc.ncbi.nlm.nih.gov ↗</a></div>
+          <sc-for list="{{ secs3a }}" as="s" hint-placeholder-count="9">
+            <div class="card" style="border-radius:18px;background:{{s.bg}};gap:8px;cursor:pointer;border:none;transition:background .2s" onClick="{{s.next}}">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:{{s.kc}}">{{s.name}}</span>
+                <span class="tag" style="margin-left:auto;background:{{s.tagBg}};color:{{s.tagFg}}">{{s.tag}}</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{s.kc}}" stroke-width="2.75" stroke-linecap="round"><path d="{{s.chev}}"></path></svg>
+              </div>
+              <sc-if value="{{s.isText}}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:13.5px;line-height:1.6;color:{{bodyC}}">{{s.text}}</p></sc-if>
+              <sc-if value="{{s.isBullets}}" hint-placeholder-val="{{ false }}">
+                <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;display:flex;flex-direction:column;gap:3px;color:{{bodyC}}">
+                  <sc-for list="{{s.bullets}}" as="b" hint-placeholder-count="2"><li>{{b}}</li></sc-for>
+                </ul>
+              </sc-if>
+              <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:{{mutedC}};padding-top:6px;border-top:1px solid {{divC}}">
+                <span>{{s.words}}</span><span>·</span><span>{{s.lvlTxt}}</span>
+                <a href="#3b" onClick="{{stopClick}}" style="margin-left:auto;color:{{linkC}};text-decoration:none">original ¶ ↗</a>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3b TOOLTIP ON ORIGINAL PAGE -->
+    <div class="dv-opt" id="3b">
+      <div class="dv-olabel"><a class="dv-oid" href="#3b">3b</a>Tooltip mode — on the live PMC page, unmodified</div>
+      <div class="dv-card" style="width:660px;background:#fff;position:relative;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+        <div style="display:flex;align-items:center;gap:12px;padding:9px 18px;background:#20558a">
+          <span style="font:700 15px Georgia,serif;color:#fff;letter-spacing:.02em">PMC</span>
+          <span style="font-size:10.5px;color:rgba(255,255,255,.75)">PubMed Central®</span>
+          <div style="margin-left:auto;display:flex;align-items:center;gap:6px">
+            <div style="width:150px;height:20px;border-radius:3px;background:#fff"></div>
+            <div style="width:44px;height:20px;border-radius:3px;background:rgba(255,255,255,.25)"></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 18px;background:#f0f0f0;font-size:10.5px;color:#4a5568;border-bottom:1px solid #dcdcdc">
+          <span>Journal List</span><span>›</span><span>Med Decis Making</span><span>›</span><span>PMC5862065</span>
+        </div>
+        <div style="display:grid;grid-template-columns:150px 1fr;gap:0">
+          <div style="padding:16px 12px;border-right:1px solid #e4e4e4;background:#fafafa;font-size:10.5px;color:#20558a;display:flex;flex-direction:column;gap:7px">
+            <span style="font-weight:700;color:#333;letter-spacing:.04em;text-transform:uppercase;font-size:9.5px">Contents</span>
+            <span>Abstract</span>
+            <span>1. Introduction</span>
+            <span>2. Model Overview</span>
+            <span style="font-weight:700;color:#0b3c68">2.2 Natural History</span>
+            <span>2.3 Screening and Treatment</span>
+            <span>3. Risk-Based Screening</span>
+            <span>4. Discussion</span>
+            <span>References</span>
+          </div>
+          <div style="padding:16px 20px 24px;font-size:11.5px;line-height:1.6;color:#333">
+            <div style="font-size:10px;color:#666;margin-bottom:6px">Med Decis Making. 2018 Apr; 38(1 Suppl): S133–S138.</div>
+            <div style="font-size:15.5px;font-weight:700;line-height:1.3;margin-bottom:5px;color:#1a1a1a">Simulating the Impact of Risk-Based Screening and Treatment on Breast Cancer Outcomes with MISCAN-Fadia</div>
+            <div style="font-size:10.5px;color:#20558a;margin-bottom:3px">Jeroen J. van den Broek, Nicolien T. van Ravesteyn, Eveline A. M. Heijnsdijk, Harry J. de Koning</div>
+            <div style="font-size:10px;color:#666;margin-bottom:12px">PMCID: PMC5862065 · NIHMSID: NIHMS874365 · PMID: 29554469</div>
+            <div style="font-weight:700;font-size:12.5px;margin:0 0 4px;color:#1a1a1a">2. Model Overview</div>
+            <p style="margin:0 0 10px;opacity:.5">MISCAN-Fadia consists of four main components: demography, natural history of breast cancer, screening, and treatment. Life histories are simulated according to discrete events such as birth, tumor inception, the tumor's clinical diagnosis diameter in the absence of screening, and death from breast cancer or death from other causes…</p>
+            <div style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#1a1a1a;background:#f8efe0;border-radius:6px;padding:2px 9px 2px 5px;box-shadow:inset 0 -2px 0 #c67139;cursor:default">
+              <span style="width:16px;height:16px;border-radius:50%;background:#c67139;color:#faf3e7;display:grid;place-items:center;font:400 9px 'Caprasimo',serif">g</span>
+              2.2 Natural History of Breast Cancer
+            </div>
+            <p style="margin:9px 0 0;opacity:.5">Screening impact on the natural history of breast cancer is assessed by simulating continuous tumor growth and the "fatal diameter" concept. This concept implies that tumors diagnosed at a size that is between the screen detection threshold and the fatal diameter are cured, while tumors diagnosed at a diameter larger than the fatal tumor diameter metastasize and lead to breast cancer death.</p>
+            <p style="margin:9px 0 0;opacity:.5">MISCAN-Fadia has been extended by including a different natural history for molecular subtypes based on a tumor's estrogen receptor and HER2 status, so that subtype-specific screening and adjuvant treatment effects can be simulated for the same cohort of women…</p>
+          </div>
+        </div>
+        <div class="card elev-lg" style="position:absolute;left:172px;top:340px;width:330px;border-radius:18px;background:#faf3e7;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="tag tag-accent">gist · 2.2 natural history</span>
+            <span class="tag tag-accent-2">{{ saves3b }}</span>
+            <span style="margin-left:auto;font-size:10px;color:rgba(32,30,29,.45)">pre-rendered</span>
+          </div>
+          <sc-if value="{{ tt3bIs1 }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:13px;line-height:1.55">Tumor growth is simulated as a continuous process together with a "fatal diameter": tumors found between the screen detection threshold and that diameter are cured, while larger ones metastasize and lead to breast cancer death. The model has been extended with subtype-specific natural histories.</p>
+          </sc-if>
+          <sc-if value="{{ tt3bIs2 }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:13px;line-height:1.55">Continuous growth plus a fatal diameter — found before it, the tumor is cured; past it, it metastasizes and is fatal. Extended for molecular subtypes.</p>
+          </sc-if>
+          <sc-if value="{{ tt3bIs3 }}" hint-placeholder-val="{{ true }}">
+            <ul style="margin:0;padding-left:17px;font-size:13px;line-height:1.55;display:flex;flex-direction:column;gap:4px">
+              <li>Tumors grow continuously from inception</li>
+              <li>Found before the <strong>fatal diameter</strong> → cured</li>
+              <li>Past it → metastasis and breast cancer death</li>
+            </ul>
+          </sc-if>
+          <div style="display:flex;align-items:center;gap:8px;padding-top:6px;border-top:1.5px solid rgba(32,30,29,.1)">
+            <span style="font-size:11px;color:rgba(32,30,29,.5)">Level</span>
+            <div class="seg" style="border-radius:999px">
+              <label class="seg-opt" style="padding:3px 10px;font-size:11px"><input type="radio" name="tt3b" checked="{{c3b1}}" onChange="{{go3b1}}">1</label>
+              <label class="seg-opt" style="padding:3px 10px;font-size:11px"><input type="radio" name="tt3b" checked="{{c3b2}}" onChange="{{go3b2}}">2</label>
+              <label class="seg-opt" style="padding:3px 10px;font-size:11px"><input type="radio" name="tt3b" checked="{{c3b3}}" onChange="{{go3b3}}">3</label>
+            </div>
+            <a href="#3a" style="margin-left:auto;font-size:11.5px;color:#a34e21">Read section ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p class="dv-next">Try next: "onboarding for first install" · "settings page in this style" · "animate the card collapse"</p>
+</section>
+<section class="dv-turn" id="t2">
+  <div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Earlier round — kept: <a class="dv-oid" href="#2b">2b</a> and <a class="dv-oid" href="#2c">2c</a> (2a and 2d retired as redundant)</span></div>
+  <div class="dv-opts">
+
+    <!-- 2b PROGRESSIVE COLLAPSE -->
+    <div class="dv-opt" id="2b">
+      <div class="dv-olabel"><a class="dv-oid" href="#2b">2b</a>Reader alt — progressive collapse, one level per click, per section (live)</div>
+      <div class="dv-card" style="width:640px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 22px;background:#f5ead8">
+          <div style="width:26px;height:26px;border-radius:50%;background:#c67139;color:#faf3e7;display:grid;place-items:center;font-family:var(--font-heading);font-size:13px">g</div>
+          <span style="font-family:var(--font-heading);font-size:15px">gist</span>
+          <span style="font-size:12px;color:rgba(32,30,29,.55)">click any section to compress it one level</span>
+          <button class="btn btn-secondary" style="margin-left:auto;border-radius:999px;font-size:12px;padding:5px 14px" onClick="{{collapseAll2b}}">{{ collapse2bLabel }}</button>
+        </div>
+        <div style="padding:26px 26px 32px;display:flex;flex-direction:column;gap:14px">
+          <h1 style="font-family:var(--font-heading);font-weight:400;font-size:22px;line-height:1.2;margin:0">Simulating risk-based breast cancer screening with MISCAN-Fadia</h1>
+          <sc-for list="{{ secs2b }}" as="s" hint-placeholder-count="4">
+            <div class="card elev-sm" style="border-radius:18px;background:{{s.bg}};gap:8px;cursor:pointer" onClick="{{s.next}}">
+              <div style="display:flex;align-items:center;gap:8px"><span class="card-kicker" style="margin:0;color:{{s.kc}}">{{s.name}}</span><span class="{{s.tagCls}}" style="margin-left:auto">{{s.tag}}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{s.stroke}}" stroke-width="2.75" stroke-linecap="round"><path d="{{s.chev}}"></path></svg></div>
+              <sc-if value="{{s.isText}}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:13.5px;line-height:1.6">{{s.text}}</p></sc-if>
+              <sc-if value="{{s.isBullets}}" hint-placeholder-val="{{ false }}">
+                <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;display:flex;flex-direction:column;gap:3px">
+                  <sc-for list="{{s.bullets}}" as="b" hint-placeholder-count="2"><li>{{b}}</li></sc-for>
+                </ul>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2c HEADING TOOLTIP -->
+    <div class="dv-opt" id="2c">
+      <div class="dv-olabel"><a class="dv-oid" href="#2c">2c</a>Heading tooltip — hover a section heading on the live page (live)</div>
+      <div class="dv-card" style="width:600px;background:#fff;position:relative">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 20px;background:#eceff1;opacity:.8">
+          <div style="width:64px;height:10px;border-radius:5px;background:#c3cdd4"></div>
+          <div style="margin-left:auto;display:flex;gap:8px"><div style="width:36px;height:8px;border-radius:4px;background:#d7dde1"></div><div style="width:36px;height:8px;border-radius:4px;background:#d7dde1"></div></div>
+        </div>
+        <div style="padding:22px 28px 30px;font-size:12.5px;line-height:1.65;color:#333;font-family:Georgia,serif">
+          <div style="font-size:17px;font-weight:700;margin-bottom:4px;line-height:1.3">Simulating the impact of risk-based screening and treatment on breast cancer outcomes with MISCAN-Fadia</div>
+          <div style="font-size:11px;color:#777;margin-bottom:14px">Med Decis Making. 2018 · van den Broek J, van Ravesteyn N, Heijnsdijk E, de Koning H</div>
+          <p style="margin:0 0 10px;opacity:.45">…calibrated to the Swedish Two-County trial and to observed incidence in the absence of screening. The resulting parameters govern tumor growth rates across the simulated population…</p>
+          <div style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:#f8efe0;border-radius:8px;padding:2px 10px 2px 6px;box-shadow:inset 0 -2px 0 #c67139;cursor:default">
+            <span style="width:18px;height:18px;border-radius:50%;background:#c67139;color:#faf3e7;display:grid;place-items:center;font:400 10px 'Caprasimo',serif">g</span>
+            2. Methods
+          </div>
+          <p style="margin:10px 0 0;opacity:.45">The MISCAN-Fadia model simulates a population of individual women, each with her own life history. In the presence of a screening program, each simulated woman has a screening schedule determined by the scenario under evaluation. Tumor growth is modeled as a continuous process, and survival depends on the tumor's size at the moment of detection relative to its fatal diameter.</p>
+          <p style="margin:10px 0 0;opacity:.45">Parameters were estimated using data from the Swedish Two-County trial, SEER incidence, and the Breast Cancer Surveillance Consortium. Calibration targets included stage distribution and observed incidence in the absence of screening across all simulated birth cohorts. Model outcomes were validated against the UK Age trial before applying the model to risk-stratified scenarios, in which starting age and screening interval vary by risk decile rather than following a single population-wide schedule…</p>
+        </div>
+        <div class="card elev-lg" style="position:absolute;left:140px;top:215px;width:330px;border-radius:18px;background:#faf3e7;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="tag tag-accent">gist · methods</span>
+            <span class="tag tag-accent-2">{{ saves2c }}</span>
+            <span style="margin-left:auto;font-size:10px;color:rgba(32,30,29,.45)">pre-rendered</span>
+          </div>
+          <sc-if value="{{ tt2cIs1 }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:13px;line-height:1.55">The model simulates individual women whose tumors grow continuously; survival depends on whether detection precedes the tumor's fatal diameter. Screening schedules vary by scenario, with parameters calibrated to the Swedish Two-County trial plus SEER and BCSC registry data, and validated against the UK Age trial.</p>
+          </sc-if>
+          <sc-if value="{{ tt2cIs2 }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:13px;line-height:1.55">Tumors grow continuously and turn lethal past a fatal diameter — screening helps only when detection comes first. Risk-based schedules vary start age and interval by risk decile.</p>
+          </sc-if>
+          <sc-if value="{{ tt2cIs3 }}" hint-placeholder-val="{{ true }}">
+            <ul style="margin:0;padding-left:17px;font-size:13px;line-height:1.55;display:flex;flex-direction:column;gap:4px">
+              <li>Tumors grow continuously; lethal past a <strong>fatal diameter</strong></li>
+              <li>Screening only helps if it detects the tumor before that point</li>
+              <li>Calibrated to Dutch trial + US registry (SEER/BCSC) data</li>
+            </ul>
+          </sc-if>
+          <div style="display:flex;align-items:center;gap:8px;padding-top:6px;border-top:1.5px solid rgba(32,30,29,.1)">
+            <span style="font-size:11px;color:rgba(32,30,29,.5)">Level</span>
+            <div class="seg" style="border-radius:999px">
+              <label class="seg-opt" style="padding:3px 10px;font-size:11px"><input type="radio" name="tt2c" checked="{{c2c1}}" onChange="{{go2c1}}">1</label>
+              <label class="seg-opt" style="padding:3px 10px;font-size:11px"><input type="radio" name="tt2c" checked="{{c2c2}}" onChange="{{go2c2}}">2</label>
+              <label class="seg-opt" style="padding:3px 10px;font-size:11px"><input type="radio" name="tt2c" checked="{{c2c3}}" onChange="{{go2c3}}">3</label>
+            </div>
+            <a href="#3a" style="margin-left:auto;font-size:11.5px;color:#a34e21">Read section ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    theme: 'light',
+    lv3a: {},
+    lvl3b: 3,
+    lv2b: { Abstract: 1, Methods: 2, Results: 3, Discussion: 3 },
+    lvl2c: 3
+  };
+  renderVals() {
+    const S = this.state;
+    const dark = S.theme === 'dark';
+    const T = dark ? {
+      pageBg: '#262220', headBg: '#201e1d', titleC: '#f0e5d2', bodyC: '#e6dac6',
+      mutedC: 'rgba(240,229,210,.55)', divC: 'rgba(240,229,210,.14)', linkC: '#e0956a',
+      segBg: 'rgba(240,229,210,.1)',
+      cardBgs: ['#322c26', '#37302a', '#31352a'],
+      kcs: ['#e0956a', '#e0956a', '#a8b985'],
+      tags: [['#403931', '#cfc4ae'], ['#4a3527', '#eab088'], ['#3a402c', '#bccf97']]
+    } : {
+      pageBg: '#faf3e7', headBg: '#f5ead8', titleC: '#201e1d', bodyC: '#201e1d',
+      mutedC: 'rgba(32,30,29,.55)', divC: 'rgba(32,30,29,.12)', linkC: '#a34e21',
+      segBg: 'rgba(32,30,29,.08)',
+      cardBgs: ['#f5ead8', '#f0e9db', '#eef0e6'],
+      kcs: ['#a34e21', '#a34e21', '#5c6a45'],
+      tags: [['#eee6d6', '#5b544a'], ['#f3dcc9', '#8a4318'], ['#e2e7d4', '#4f5c38']]
+    };
+
+    const D3A = [
+      ['Abstract', 195, 66, 17,
+        'The MISCAN-Fadia microsimulation model uses continuous tumor growth to simulate the natural history of breast cancer, and has been used extensively to estimate the impact of screening and adjuvant treatment on breast cancer incidence and mortality trends. The model simulates individual life histories from birth to death, with and without breast cancer, in the presence and in the absence of screening and treatment. This model profile describes its four components, its parameters, and its application to risk-based screening and treatment.',
+        'A microsimulation model of breast cancer natural history using continuous tumor growth, simulating individual life histories with and without screening and treatment, and applied to risk-based policies.',
+        ['Continuous tumor growth microsimulation', 'Individual life histories, birth to death', 'Applied to risk-based screening and treatment']],
+      ['1 · Introduction', 460, 145, 25,
+        'Model profiles document the structure and assumptions behind the microsimulation models used in the CISNET breast working group, which have informed analyses of screening policy in the United States. MISCAN-Fadia was developed at Erasmus MC to evaluate how screening and adjuvant treatment shape breast cancer incidence and mortality trends. Because the balance of benefits and harms differs between women, the model has increasingly been used to evaluate risk-based screening, in which starting age and interval depend on individual risk rather than on age alone.',
+        'MISCAN-Fadia is a CISNET breast model developed at Erasmus MC to evaluate screening and adjuvant treatment, now also used for risk-based screening where start age and interval depend on individual risk.',
+        ['CISNET breast model, Erasmus MC', 'Evaluates screening + adjuvant treatment trends', 'Extended to risk-based screening questions']],
+      ['2.1 · Model overview', 520, 160, 27,
+        'MISCAN-Fadia consists of four main components: demography, natural history of breast cancer, screening, and treatment. Life histories are simulated according to discrete events such as birth, tumor inception, the tumor\u2019s clinical diagnosis diameter in the absence of screening, and death from breast cancer or death from other causes. A screening program is then superimposed on these histories, so that outcomes with and without screening can be compared for the same simulated women.',
+        'Four components — demography, natural history, screening, treatment. Life histories run on discrete events (birth, tumor inception, clinical diagnosis diameter, death), with screening superimposed for comparison.',
+        ['Four components: demography, natural history, screening, treatment', 'Discrete events drive each life history', 'Screening superimposed on the same women']],
+      ['2.2 · Natural history: continuous growth and the fatal diameter', 600, 180, 29,
+        'Screening impact on the natural history of breast cancer is assessed by simulating continuous tumor growth and the "fatal diameter" concept. Each tumor grows continuously from inception and is assigned a diameter at which the cancer becomes fatal. Tumors diagnosed at a size between the screen detection threshold and the fatal diameter are cured, while tumors diagnosed at a diameter larger than the fatal tumor diameter metastasize and lead to breast cancer death. The model has also been extended with different natural histories for molecular subtypes.',
+        'Continuous growth plus a fatal diameter: tumors found between the screen-detection threshold and the fatal diameter are cured; larger ones metastasize and lead to breast cancer death.',
+        ['Continuous growth, no discrete stages', 'Cured if found before the fatal diameter', 'Beyond it: metastasis and death', 'Extended for molecular subtypes']],
+      ['2.3 · Screening and treatment', 540, 160, 26,
+        'Whether a tumor is screen-detected depends on its diameter relative to a screen detection threshold, which varies between women and with mammography characteristics. Adjuvant systemic treatment acts on the fatal diameter, so that effectively treated women can be cured at larger tumor sizes than they would be without treatment. Scenarios specify the screening ages and intervals to be simulated; in risk-based scenarios these vary by a woman\u2019s risk group.',
+        'Screen detection depends on tumor size versus a detection threshold; adjuvant treatment acts on the fatal diameter. Scenarios set screening ages and intervals, varying by risk group when risk-based.',
+        ['Detection threshold varies by woman and modality', 'Treatment acts on the fatal diameter', 'Risk group sets ages and intervals']],
+      ['2.4 · Parameters, calibration and validation', 570, 170, 25,
+        'Natural history and screening parameters were largely estimated by fitting model output to data from the Swedish Two-County screening trial, with additional inputs from Surveillance, Epidemiology and End Results data; adjuvant treatment effectiveness draws on the Early Breast Cancer Trialists\u2019 Collaborative Group meta-analyses. Demography inputs come from US population and other-cause mortality data. Simulated incidence and mortality trends are compared with observed trends as a check on the fitted parameters.',
+        'Parameters fitted mainly to the Swedish Two-County trial with SEER inputs; treatment effects from EBCTCG meta-analyses; simulated incidence and mortality trends checked against observed ones.',
+        ['Fitted to Swedish Two-County trial + SEER', 'Treatment effects from EBCTCG meta-analyses', 'Checked against observed trends']],
+      ['3 · Application: risk-based screening and treatment', 1150, 330, 31,
+        'Because the model simulates each woman individually, risk can be varied across the simulated population and screening intensity tailored to it. In risk-based scenarios, women at higher risk begin screening earlier or are screened more frequently, while women at lower risk are screened less often. Model outputs include breast cancer incidence, mortality, life-years gained, false-positive results and overdiagnosis, which allows benefits and harms to be weighed for each risk group rather than for the population as a whole.',
+        'Risk can be varied per simulated woman: higher-risk women screen earlier or more often, lower-risk less often. Outputs cover mortality, life-years, false positives and overdiagnosis per risk group.',
+        ['Screening intensity tailored per risk group', 'Outputs: mortality, life-years, false positives, overdiagnosis', 'Benefits and harms weighed per group']],
+      ['4 · Discussion', 980, 300, 23,
+        'By modeling biological mechanisms rather than transitions between discrete stages, the continuous growth approach allows hypotheses about tumor growth and early detection to be tested directly, and it complements the stage-based models used elsewhere in CISNET. Its main limitation is that growth rates and fatal diameters cannot be observed, so their distributions must be inferred through calibration. Comparing several independently developed models remains the practical safeguard against structural assumptions driving conclusions.',
+        'Modeling biological mechanisms rather than stage transitions allows hypotheses to be tested and complements stage-based CISNET models; unobservable growth and fatal diameters must be inferred by calibration.',
+        ['Mechanisms, not stage transitions', 'Complements stage-based CISNET models', 'Growth and fatal diameter inferred, not observed']]
+    ];
+    const fmt = n => n.toLocaleString('en-US');
+    const secs3a = D3A.map(([name, w1, w2, w3, t1, t2, ...rest]) => {
+      const bullets = rest[0];
+      const lvl = S.lv3a[name] || 1;
+      const words = [w1, w2, w3][lvl - 1];
+      const pct = Math.round(100 - (words / w1) * 100);
+      return {
+        name, bg: T.cardBgs[lvl - 1], kc: T.kcs[lvl - 1],
+        tagBg: T.tags[lvl - 1][0], tagFg: T.tags[lvl - 1][1],
+        tag: lvl === 1 ? 'L1 · full' : lvl === 2 ? `L2 · −${pct}%` : `L3 · −${pct}%`,
+        chev: lvl === 3 ? 'm18 15-6-6-6 6' : 'm6 9 6 6 6-6',
+        isText: lvl < 3, isBullets: lvl === 3,
+        text: lvl < 3 ? [t1, t2][lvl - 1] : '', bullets,
+        words: `${fmt(words)} words`,
+        lvlTxt: ['original text', 'condensed', 'takeaways'][lvl - 1],
+        next: () => this.setState(s => ({ lv3a: { ...s.lv3a, [name]: (s.lv3a[name] || 1) % 3 + 1 } }))
+      };
+    });
+    const all3a3 = D3A.every(([name]) => (S.lv3a[name] || 1) === 3);
+
+    const C2B = {
+      Abstract: { w: [240, 78, 16],
+        text: ["The MISCAN-Fadia microsimulation model uses continuous tumor growth to simulate the natural history of breast cancer, and has been used extensively to estimate the impact of screening and adjuvant treatment on incidence and mortality. This paper describes the model's structure, its calibration, and its application to risk-based screening scenarios…",
+          "Describes MISCAN-Fadia's continuous-growth structure, its calibration, and its application to risk-based screening scenarios."],
+        bullets: ['Continuous tumor growth model', 'Applied to risk-based screening scenarios'] },
+      Methods: { w: [1900, 550, 30],
+        text: ['The model simulates individual life histories in which tumors grow continuously and become lethal once past a fatal diameter. Screening improves survival only when it finds the tumor before that point. Scenarios vary starting age and screening interval by risk group, calibrated against the Swedish Two-County trial and US registry (SEER/BCSC) data.',
+          'Individual life histories; tumors grow continuously and turn lethal past a "fatal diameter". Screening helps only if detection happens first. Scenarios vary start age and interval by risk group.'],
+        bullets: ['Fatal-diameter survival mechanism', 'Schedules vary by risk decile'] },
+      Results: { w: [1400, 360, 34],
+        text: ['Tailoring screening intensity to individual risk concentrated mortality benefit among high-risk women while reducing false positives and overdiagnosis among those at low risk. Compared with uniform biennial screening, risk-based schedules achieved similar mortality reductions with fewer total screens.',
+          'High-risk women gain most; low-risk women see fewer false positives and less overdiagnosis, at similar overall mortality reduction.'],
+        bullets: ['High-risk women gain most from intensified screening', 'Low-risk groups: fewer false positives, less overdiagnosis', 'Mortality reduction preserved at lower overall cost'] },
+      Discussion: { w: [1100, 330, 22],
+        text: ['Continuous-growth models complement stage-based approaches by making the link between early detection and survival explicit. As part of the CISNET consortium, MISCAN-Fadia has informed USPSTF screening guidelines and can now evaluate risk-stratified policies.',
+          'Continuous-growth models complement stage-based ones; as part of CISNET the model informs USPSTF guidelines.'],
+        bullets: ['Continuous-growth models complement stage-based ones', 'Used by CISNET to inform USPSTF guidelines'] }
+    };
+    const bgs = ['#f5ead8', '#f0e9db', '#eef0e6'];
+    const tagCls = ['tag tag-neutral', 'tag tag-accent', 'tag tag-accent-2'];
+    const secs2b = Object.keys(C2B).map(name => {
+      const lvl = S.lv2b[name], d = C2B[name];
+      const pct = Math.round(100 - (d.w[lvl - 1] / d.w[0]) * 100);
+      return {
+        name, bg: bgs[lvl - 1], tagCls: tagCls[lvl - 1],
+        kc: lvl === 3 ? '#5c6a45' : '#a34e21',
+        tag: lvl === 1 ? `L1 · full · ${fmt(d.w[0])} words` : lvl === 2 ? `L2 · condensed · −${pct}%` : `L3 · takeaways · −${pct}%`,
+        chev: lvl === 3 ? 'm18 15-6-6-6 6' : 'm6 9 6 6 6-6',
+        stroke: lvl === 3 ? '#7a8a5e' : '#c67139',
+        isText: lvl < 3, isBullets: lvl === 3,
+        text: lvl < 3 ? d.text[lvl - 1] : '', bullets: d.bullets,
+        next: () => this.setState(s => ({ lv2b: { ...s.lv2b, [name]: s.lv2b[name] % 3 + 1 } }))
+      };
+    });
+    const all2b3 = Object.values(S.lv2b).every(l => l === 3);
+
+    return {
+      // theme + 3a
+      pageBg: T.pageBg, headBg: T.headBg, titleC: T.titleC, bodyC: T.bodyC,
+      mutedC: T.mutedC, divC: T.divC, linkC: T.linkC, segBg: T.segBg,
+      lightBtnBg: dark ? 'transparent' : '#c67139', lightBtnFg: dark ? T.mutedC : '#faf3e7',
+      darkBtnBg: dark ? '#c67139' : 'transparent', darkBtnFg: dark ? '#faf3e7' : T.mutedC,
+      goLight: () => this.setState({ theme: 'light' }),
+      goDark: () => this.setState({ theme: 'dark' }),
+      secs3a,
+      collapse3aLabel: all3a3 ? 'Expand all' : 'Collapse all',
+      collapseAll3a: () => {
+        const to = all3a3 ? 1 : 3, next = {};
+        D3A.forEach(([name]) => { next[name] = to; });
+        this.setState({ lv3a: next });
+      },
+      stopClick: e => e.stopPropagation(),
+      // 3b
+      saves3b: ['saves 2 min', 'saves 4 min', 'saves 6 min'][S.lvl3b - 1],
+      tt3bIs1: S.lvl3b === 1, tt3bIs2: S.lvl3b === 2, tt3bIs3: S.lvl3b === 3,
+      c3b1: S.lvl3b === 1, c3b2: S.lvl3b === 2, c3b3: S.lvl3b === 3,
+      go3b1: () => this.setState({ lvl3b: 1 }),
+      go3b2: () => this.setState({ lvl3b: 2 }),
+      go3b3: () => this.setState({ lvl3b: 3 }),
+      // 2b
+      secs2b,
+      collapse2bLabel: all2b3 ? 'Expand all' : 'Collapse all',
+      collapseAll2b: () => {
+        const to = all2b3 ? 1 : 3;
+        this.setState({ lv2b: { Abstract: to, Methods: to, Results: to, Discussion: to } });
+      },
+      // 2c
+      saves2c: ['saves 2 min', 'saves 4 min', 'saves 6 min'][S.lvl2c - 1],
+      tt2cIs1: S.lvl2c === 1, tt2cIs2: S.lvl2c === 2, tt2cIs3: S.lvl2c === 3,
+      c2c1: S.lvl2c === 1, c2c2: S.lvl2c === 2, c2c3: S.lvl2c === 3,
+      go2c1: () => this.setState({ lvl2c: 1 }),
+      go2c2: () => this.setState({ lvl2c: 2 }),
+      go2c3: () => this.setState({ lvl2c: 3 })
+    };
+  }
+}
+</script>
+</body>
+</html>
